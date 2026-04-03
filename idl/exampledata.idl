@@ -1,0 +1,6 @@
+module ExampleModule {
+    struct Message {
+        string msg;  // 字符串消息
+    };
+};
+
