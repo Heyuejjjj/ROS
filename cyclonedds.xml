@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CycloneDDS>
+  <Domain id="any">
+    <!-- 替换为 0.10.x 支持的网卡绑定写法 -->
+    <General>
+      <Interfaces>
+        <NetworkInterface name="lo"/>
+      </Interfaces>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Tracing>
+      <!-- 0.10.x 支持的最高日志级别是 finest -->
+      <Verbosity>finest</Verbosity>
+      <OutputFile>cyclonedds_debug.log</OutputFile>
+    </Tracing>
+  </Domain>
+</CycloneDDS>
