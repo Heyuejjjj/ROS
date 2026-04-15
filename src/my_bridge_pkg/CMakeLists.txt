@@ -12,13 +12,17 @@ find_package(std_msgs REQUIRED)
 find_package(CycloneDDS-CXX REQUIRED)
 find_package(CycloneDDS REQUIRED)
 find_package(iceoryx_binding_c REQUIRED)
-
+find_package(my_custom_msgs REQUIRED)  
 add_library(String_types SHARED
   src/String.cpp
 )
-
+add_library(Sensor_types SHARED
+  src/CustomData.cpp
+)
 target_include_directories(String_types PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(String_types PUBLIC CycloneDDS-CXX::ddscxx CycloneDDS::ddsc)
+target_include_directories(Sensor_types PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(Sensor_types PUBLIC CycloneDDS-CXX::ddscxx CycloneDDS::ddsc)
 
 # 可执行文件
 add_executable(dds_publish src/dds_publish.cpp)
@@ -26,10 +30,12 @@ add_executable(dds_publish src/dds_publish.cpp)
 add_executable(ros2_subscriber src/ros2_subscriber.cpp)
 
 target_link_libraries(dds_publish PRIVATE String_types)
+target_link_libraries(dds_publish PRIVATE Sensor_types)
 
 ament_target_dependencies(ros2_subscriber 
   rclcpp 
   std_msgs
+  my_custom_msgs
 )
 
 # 设置C++标准
